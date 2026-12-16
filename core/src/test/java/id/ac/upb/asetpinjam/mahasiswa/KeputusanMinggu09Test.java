@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tes milik saya untuk keputusan ambigu minggu 9 (docs/asumsi.md A-02 dan A-03):
+ * Tes milik saya untuk keputusan ambigu minggu 9 (docs/asumsi.md A-07):
  * - DIAJUKAN tidak dihitung dalam kuota (hanya DISETUJUI/DIPINJAM sesuai aturan pasti).
  * - DITOLAK dan DIBATALKAN tidak lagi menempati jadwal (tidak menyebabkan bentrok).
  */

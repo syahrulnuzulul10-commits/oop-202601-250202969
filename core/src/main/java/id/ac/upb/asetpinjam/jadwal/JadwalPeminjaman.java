@@ -49,7 +49,7 @@ public class JadwalPeminjaman {
         for (Peminjaman existing : daftar) {
             if (existing.getStatus() == StatusPeminjaman.DITOLAK
                     || existing.getStatus() == StatusPeminjaman.DIBATALKAN) {
-                continue; // DITOLAK/DIBATALKAN tidak lagi menempati jadwal (docs/asumsi.md A-03)
+                continue; // DITOLAK/DIBATALKAN tidak lagi menempati jadwal (docs/asumsi.md A-07)
             }
             if (!baru.getAset().getKode().equals(existing.getAset().getKode())) {
                 continue; // bentrok hanya untuk aset yang sama
@@ -87,6 +87,9 @@ public class JadwalPeminjaman {
      * Jadwal tidak berubah bila salah satu pemeriksaan gagal.
      */
     public void ajukan(Peminjaman baru) {
+        if (baru == null) {
+            throw new IllegalArgumentException("Peminjaman tidak boleh null");
+        }
         if (bentrok(baru)) {
             throw new PeminjamanBentrokException(baru.getAset().getKode());
         }

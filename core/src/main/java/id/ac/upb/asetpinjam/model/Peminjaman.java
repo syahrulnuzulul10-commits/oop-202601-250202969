@@ -61,13 +61,11 @@ public class Peminjaman {
 
     /**
      * Pindahkan ke status baru hanya jika perpindahan sah menurut docs/aturan-bisnis.md.
-     * Jika tidak sah, lempar {@link StatusTidakSahException} dan status tidak berubah.
+     * Jika {@code baru} null atau perpindahan tidak sah, lempar {@link StatusTidakSahException}
+     * sebelum mengubah field, sehingga objek tetap berada pada status semula yang valid.
      */
     public void ubahStatus(StatusPeminjaman baru) {
-        if (baru == null) {
-            throw new IllegalArgumentException("Status baru tidak boleh null");
-        }
-        if (!perpindahanSah(status, baru)) {
+        if (baru == null || !perpindahanSah(status, baru)) {
             throw new StatusTidakSahException(status, baru);
         }
         this.status = baru;
