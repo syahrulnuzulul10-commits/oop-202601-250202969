@@ -25,6 +25,20 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 - Dampak ke kode: `JadwalPeminjaman.bentrok` menggunakan `isBefore` dan `isAfter` (keduanya ketat), sehingga kasus `mulai == selesaiLain` atau `selesai == mulaiLain` menghasilkan false.
 - Tes yang membuktikan: `mahasiswa/BatasBentrokTest.selesaiSamaDenganMulaiTidakBentrok` dan `mulaiSamaDenganSelesaiLainTidakBentrok`.
 
+## A-02: apakah DIAJUKAN dihitung dalam kuota?
+- Pertanyaan: Apakah peminjaman berstatus DIAJUKAN dihitung dalam kuota laptop?
+- Keputusan: Tidak. Kuota hanya menghitung peminjaman laptop berstatus DISETUJUI atau DIPINJAM milik peminjam yang sama.
+- Alasan: Aturan pasti nomor 5 di `docs/aturan-bisnis.md` sudah menyebut status aktif hanya DISETUJUI atau DIPINJAM; DIAJUKAN belum tentu disetujui sehingga belum mengikat kuota.
+- Dampak ke kode: `JadwalPeminjaman.laptopAktif` hanya memfilter status `DISETUJUI` dan `DIPINJAM`.
+- Tes yang membuktikan: `mahasiswa/KeputusanMinggu09Test.diajukanTidakDihitungDalamKuota`.
+
+## A-03: apakah DITOLAK/DIBATALKAN masih menempati jadwal?
+- Pertanyaan: Apakah peminjaman berstatus DITOLAK atau DIBATALKAN masih menempati jadwal (menyebabkan bentrok)?
+- Keputusan: Tidak. Peminjaman DITOLAK dan DIBATALKAN diabaikan saat memeriksa bentrok.
+- Alasan: Kedua status itu berarti permintaan sudah tidak berlaku, sehingga aset pada rentang waktu tersebut bebas dipinjam lagi.
+- Dampak ke kode: `JadwalPeminjaman.bentrok` melewati (`continue`) entri berstatus `DITOLAK` atau `DIBATALKAN`; `ajukan` ikut memakai `bentrok` yang sama.
+- Tes yang membuktikan: `mahasiswa/KeputusanMinggu09Test.ditolakTidakMenempatiJadwal` dan `dibatalkanTidakMenempatiJadwal`.
+
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
